@@ -109,6 +109,24 @@ describe("FlashcardParser", () => {
     });
   });
 
+  it("points the cloze marker range at the opening marker on indented and list lines", () => {
+    const source = [
+      "Plain ⟦%%oab:cloze:v1%%a⟧%%oab:end:v1%%",
+      "\tTab-indented $x=$⟦%%oab:cloze:v1%%$b$⟧%%oab:end:v1%% #prio1",
+      "\t\tTwice indented ⟦%%oab:cloze:v1%%c⟧%%oab:end:v1%%",
+      "  Space-indented ⟦%%oab:cloze:v1%%d⟧%%oab:end:v1%%",
+      "- List item ⟦%%oab:cloze:v1%%e⟧%%oab:end:v1%%",
+      "\t- Nested item ⟦%%oab:cloze:v1%%f⟧%%oab:end:v1%%"
+    ].join("\n");
+    const cards = parser.parse(source);
+
+    expect(cards).toHaveLength(6);
+    for (const card of cards) {
+      expect(card.kind).toBe("cloze");
+      expect(source.slice(card.ranges.marker.from, card.ranges.marker.to)).toBe("⟦%%oab:cloze:v1%%");
+    }
+  });
+
   it("keeps the full Markdown table visible while independently testing each marked row", () => {
     const source = [
       "| Quantity | Symbol | Unit |",

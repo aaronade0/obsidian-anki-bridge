@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1 - Cloze highlight on indented lines
+
+- Fixed the editor highlight of the opening cloze marker on indented lines
+  that are not list items (for example tab-indented continuation lines). The
+  highlight used to land one character per indentation step too early, so the
+  opening bracket looked missing while the closing bracket was highlighted.
+  Card content and synchronization were not affected.
+
 ## 1.6.0 - Restrict syncing to one Anki profile
 
 - Added the optional desktop setting **Required Anki profile**. When set, the

@@ -347,7 +347,10 @@ function parseInlineCard(
       return ankiCloze(clozeNumber, answer);
     }
   );
-  const markerFrom = content.from + (clozeMatches[0]?.index ?? 0);
+  // stripTrailingTags trims leading indentation, so cloze offsets are relative to the
+  // trimmed text. Add the indentation back to point at the real opening marker.
+  const leadingWhitespace = content.text.length - content.text.trimStart().length;
+  const markerFrom = content.from + leadingWhitespace + (clozeMatches[0]?.index ?? 0);
   return makeCard({
     ordinal,
     kind: "cloze",
